@@ -154,14 +154,6 @@ CONFIG_PACKAGE_wpad-basic-mbedtls=n
 CONFIG_ZLIB_OPTIMIZE_SPEED=y
 CONFIG_ZSTD_OPTIMIZE_O3=y
 
-#####################################################################
-# Feeds Configuration
-#####################################################################
-# Prevent package manager from adding custom feeds as repositories in final image.
-# They don't exist upstream and will cause errors when trying to update
-CONFIG_FEED_nss_packages=n
-CONFIG_FEED_sqm_scripts_nss=n
-
 # --- Essential Packages ---
 
 #####################################################################
