@@ -59,8 +59,8 @@
  /*
   * Disconnect a channel from the generic layer.
   * This must be called in process context.
-@@ -3729,6 +3728,28 @@ void ppp_update_stats(struct net_device
- 	ppp_recv_unlock(ppp);
+@@ -3760,6 +3759,28 @@ void ppp_update_stats(struct net_device
+ 	ppp_unlock(ppp);
  }
  
 +/* Returns true if Compression is enabled on PPP device
@@ -90,7 +90,7 @@
   */
 --- a/include/linux/ppp_channel.h
 +++ b/include/linux/ppp_channel.h
-@@ -161,6 +161,7 @@ extern int ppp_hold_channels(struct net_
+@@ -160,6 +160,7 @@ extern int ppp_hold_channels(struct net_
  /* Test if ppp xmit lock is locked */
  extern bool ppp_is_xmit_locked(struct net_device *dev);
  
@@ -266,7 +266,7 @@
  		return sk_receive_skb(sk_pppox(po), skb, 0);
  	}
  drop:
-@@ -477,7 +588,7 @@ static int pptp_connect(struct socket *s
+@@ -478,7 +589,7 @@ static int pptp_connect(struct socket *s
  
  	opt->dst_addr = sp->sa_addr.pptp;
  	sk->sk_state |= PPPOX_CONNECTED;
@@ -275,7 +275,7 @@
   end:
  	release_sock(sk);
  	return error;
-@@ -607,9 +718,169 @@ static int pptp_ppp_ioctl(struct ppp_cha
+@@ -608,9 +719,169 @@ static int pptp_ppp_ioctl(struct ppp_cha
  	return err;
  }
  

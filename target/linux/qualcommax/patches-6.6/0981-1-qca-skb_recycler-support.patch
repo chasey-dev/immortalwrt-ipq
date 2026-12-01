@@ -147,7 +147,7 @@
 +obj-$(CONFIG_SKB_RECYCLER) += skbuff_recycle.o
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -6134,10 +6134,16 @@ static int process_backlog(struct napi_s
+@@ -6159,10 +6159,16 @@ static int process_backlog(struct napi_s
  
  	napi->weight = READ_ONCE(dev_rx_weight);
  	while (again) {
@@ -432,7 +432,7 @@
  }
  EXPORT_SYMBOL(kfree_skb_reason);
  
-@@ -1283,7 +1417,6 @@ void skb_tx_error(struct sk_buff *skb)
+@@ -1286,7 +1420,6 @@ void skb_tx_error(struct sk_buff *skb)
  }
  EXPORT_SYMBOL(skb_tx_error);
  
@@ -440,7 +440,7 @@
  /**
   *	consume_skb - free an skbuff
   *	@skb: buffer to free
-@@ -1292,18 +1425,93 @@ EXPORT_SYMBOL(skb_tx_error);
+@@ -1295,18 +1428,93 @@ EXPORT_SYMBOL(skb_tx_error);
   *	Functions identically to kfree_skb, but kfree_skb assumes that the frame
   *	is being dropped after a failure and notes that
   */
@@ -535,7 +535,7 @@
   *	__consume_stateless_skb - free an skbuff, assuming it is stateless
   *	@skb: buffer to free
   *
-@@ -1402,6 +1610,11 @@ static void __copy_skb_header(struct sk_
+@@ -1405,6 +1613,11 @@ static void __copy_skb_header(struct sk_
  	new->queue_mapping = old->queue_mapping;
  
  	memcpy(&new->headers, &old->headers, sizeof(new->headers));
@@ -547,7 +547,7 @@
  	CHECK_SKB_FIELD(protocol);
  	CHECK_SKB_FIELD(csum);
  	CHECK_SKB_FIELD(hash);
-@@ -2175,6 +2388,10 @@ int pskb_expand_head(struct sk_buff *skb
+@@ -2178,6 +2391,10 @@ int pskb_expand_head(struct sk_buff *skb
  	if (!skb->sk || skb->destructor == sock_edemux)
  		skb->truesize += size - osize;
  
@@ -558,7 +558,7 @@
  	return 0;
  
  nofrags:
-@@ -4875,6 +5092,17 @@ static void skb_extensions_init(void) {}
+@@ -4877,6 +5094,17 @@ static void skb_extensions_init(void) {}
  
  void __init skb_init(void)
  {
@@ -576,7 +576,7 @@
  	skbuff_cache = kmem_cache_create_usercopy("skbuff_head_cache",
  					      sizeof(struct sk_buff),
  					      0,
-@@ -4900,6 +5128,7 @@ void __init skb_init(void)
+@@ -4902,6 +5130,7 @@ void __init skb_init(void)
  						SKB_SMALL_HEAD_HEADROOM,
  						NULL);
  	skb_extensions_init();
@@ -584,7 +584,7 @@
  }
  
  static int
-@@ -6405,6 +6634,8 @@ static int pskb_carve_inside_header(stru
+@@ -6430,6 +6659,8 @@ static int pskb_carve_inside_header(stru
  	if (skb_pfmemalloc(skb))
  		gfp_mask |= __GFP_MEMALLOC;
  
@@ -593,7 +593,7 @@
  	data = kmalloc_reserve(&size, gfp_mask, NUMA_NO_NODE, NULL);
  	if (!data)
  		return -ENOMEM;
-@@ -6521,6 +6752,8 @@ static int pskb_carve_inside_nonlinear(s
+@@ -6553,6 +6784,8 @@ static int pskb_carve_inside_nonlinear(s
  	if (skb_pfmemalloc(skb))
  		gfp_mask |= __GFP_MEMALLOC;
  
