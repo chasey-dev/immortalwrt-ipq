@@ -42,7 +42,6 @@ jobs:
       - name: Update and install feeds
         run: |
           cp -r feeds.conf.default feeds.conf
-          echo "src-git uestc_authclient https://github.com/chasey-dev/uestc_authclient;main" >> feeds.conf
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
